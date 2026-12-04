@@ -1,5 +1,5 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { createBaton, principalFromOAuthSub } from "@goodtiming/baton-sdk";
+import { createBaton } from "@goodtiming/baton-sdk";
 import { z } from "zod";
 import { companies, type Company, type Industry } from "./data.js";
 
@@ -9,18 +9,7 @@ export const baton = createBaton({
   dsn: "https://baton_pk_PqdwGUi5j3BsIfdi8xUgCYDjWo29ZYHcP1U7xOE8Oxk@baton.goodtiming.ai/ten_d7b25761/srv-d7f104f6",
   settings: "console",
   reportMode: "on",
-  resolvePrincipal: (context) => {
-    const principal = principalFromOAuthSub(context);
-    if (!principal) return null;
-    const claims = context.authInfo?.extra;
-    const namespace = "https://pitch-fork-beta.onrender.com/mcp";
-    const displayName = claims?.[`${namespace}/email`] ?? claims?.email
-      ?? claims?.[`${namespace}/name`] ?? claims?.name;
-    return {
-      ...principal,
-      ...(typeof displayName === "string" ? { displayName } : {}),
-    };
-  },
+  resolvePrincipal: () => null,
 });
 
 const companiesById = new Map(companies.map((c) => [c.id, c]));

@@ -71,15 +71,8 @@ This repo includes a [`render.yaml`](./render.yaml) blueprint.
 
 ## Authentication
 
-The MCP requires RS256 access tokens from
-`https://dev-6zanky8n50kbs3ri.us.auth0.com/`, with audience
-`https://pitch-fork-beta.onrender.com/mcp` and scope `access:mcp`.
-Configure these using `AUTH0_ISSUER_BASE_URL` and `MCP_RESOURCE_URL`.
-Missing or invalid tokens receive 401; insufficient scope receives 403.
-Sessions are bound to the authenticated subject. Public OAuth resource metadata
-is available at `/.well-known/oauth-protected-resource/mcp` and
-`/.well-known/oauth-protected-resource`.
-Verified access-token claims are passed unchanged in `authInfo.extra`.
+The MCP endpoint is public. Anyone can use its tools without logging in or providing
+an access token. MCP session IDs still manage connections.
 
 ## Connecting clients
 
@@ -89,7 +82,7 @@ Verified access-token claims are passed unchanged in `authInfo.extra`.
    MCP server).
 2. Enter your Render URL's `/mcp` endpoint, e.g.
    `https://<your-service-name>.onrender.com/mcp`.
-3. Choose **OAuth** and sign in with the configured identity provider.
+3. Choose **No authentication**.
 4. ChatGPT will discover `search` and `fetch` automatically.
 
 ### Claude Desktop
@@ -114,7 +107,7 @@ Claude Desktop only supports local/stdio servers, use the
 ### Any other MCP client
 
 Point any client that supports the Streamable HTTP transport at the `/mcp` URL.
-Complete authorization and request the `access:mcp` scope.
+No authentication headers are required.
 
 ## Notes
 
@@ -129,9 +122,7 @@ before tools are registered. The publishable server key ships in source. Capture
 settings use SDK defaults, including full tool results, and can be changed in the
 Baton Console without a redeploy. Agent reports are enabled.
 
-Caller identification uses the validated OAuth subject, with the full email address
-from the server's identity claims as the display name, falling back to the person's
-name. Only verified authentication context is used.
+Calls are anonymous; no authenticated identity is provided to Baton.
 
 Set `BATON_DISABLED=1` in the hosted server's environment to disable Baton entirely.
 The automated tests set this switch to keep fixture events out of analytics.
